@@ -16,6 +16,8 @@ import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
 import { router, useFocusEffect } from "expo-router";
+import { BannerCarousel } from "@/components/BannerCarousel";
+import { bannerService, HomeBanner } from "@/services/api";
 import { Ionicons } from "@expo/vector-icons";
 import { ChefCard } from "@/components/ChefCard";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -252,6 +254,28 @@ export default function ChefsScreen() {
     runSearch(0, { append: false });
   }, [locationReady, prefReady, runSearch]);
 
+  // Admin-managed promo banners above the list (feature-docs/17-home-banners.md).
+  // A failed load just hides the row; it never blocks the chef list.
+  const [banners, setBanners] = useState<HomeBanner[]>([]);
+  const loadBanners = useCallback(async () => {
+    try {
+      setBanners(await bannerService.getHomeBanners());
+    } catch {
+      setBanners([]);
+    }
+  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      loadBanners();
+    }, [loadBanners])
+  );
+
+  // A banner tap searches its keyword right away, skipping the debounce.
+  const searchFromBanner = useCallback((keyword: string) => {
+    setSearchQuery(keyword);
+    setDebouncedSearch(keyword);
+  }, []);
+
   // Refresh on refocus so availability and prices are never stale, but keep
   // the current list on screen while it reloads.
   const hasLoadedRef = useRef(false);
@@ -266,11 +290,11 @@ export default function ChefsScreen() {
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
     try {
-      await runSearch(0, { append: false, silent: true });
+      await Promise.all([runSearch(0, { append: false, silent: true }), loadBanners()]);
     } finally {
       setRefreshing(false);
     }
-  }, [runSearch]);
+  }, [runSearch, loadBanners]);
 
   const hasMore = chefs.length < total;
 
@@ -342,6 +366,11 @@ export default function ChefsScreen() {
 
   const listHeader = (
     <View>
+    {/* Bleeds to the screen edges so the cards snap edge to edge; the
+        carousel pads its own content. */}
+    <View style={styles.bannerRow}>
+      <BannerCarousel banners={banners} onSearch={searchFromBanner} />
+    </View>
     <Pressable onPress={handlePostRequest}>
       <LinearGradient
         colors={requestCtaGradient}
@@ -719,6 +748,7 @@ const styles = StyleSheet.create({
   },
 
   columnWrapper: { gap: spacing.sm },
+  bannerRow: { marginHorizontal: -spacing.md },
   listContent: {
     paddingHorizontal: spacing.md,
     paddingTop: spacing.md,

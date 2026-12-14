@@ -44,3 +44,4 @@ between the two.
 | [Paying with PayFast in the App](14-paying-with-payfast.md) | Paying online through PayFast at checkout, the two switches that control it (off in the app for now), and what happens when a payment fails |
 | [Delivery Fee in the App](15-delivery-fee-in-the-app.md) | The delivery fee line at checkout, crossed out with "Delivery is free for now" until admins switch charging on |
 | [Vouchers & Offers in the App](16-vouchers-in-the-app.md) | Applying a voucher code or an offer at checkout, the discount line, and the note on chef order cards |
+| [Home Banners in the App](17-home-banners.md) | The swipeable promo banners on the home screen and how tapping one opens Find Chefs with a search filled in |

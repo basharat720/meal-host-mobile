@@ -13,3 +13,5 @@ export { favoriteService } from "./favoriteService";
 export type { FavoriteType, FavoriteIds } from "./favoriteService";
 export type { ChefDashboardStats } from "./chefService";
 export type { PaymentRecord } from "./orderService";
+export { bannerService } from "./bannerService";
+export type { HomeBanner } from "./bannerService";
