@@ -25,7 +25,9 @@ import { colors } from "@/constants/theme";
 import { AnimatedSplash } from "@/components/AnimatedSplash";
 import { FloatingCart } from "@/components/FloatingCart";
 import { usePushNotifications } from "@/hooks/usePushNotifications";
+import { UpdatePrompt } from "@/components/UpdatePrompt";
 import { configureNotificationHandler } from "@/lib/pushNotifications";
+import { initAnalytics } from "@/lib/analytics";
 
 // Keep native splash visible until we're ready to show our animated one
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -33,6 +35,9 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 // Configure foreground notification behaviour once, at module load, before any
 // notification can be delivered.
 configureNotificationHandler();
+
+// App analytics: a no-op unless the build switches it on (feature-docs/20).
+initAnalytics();
 
 /**
  * Mounts the push-notification wiring. Must live UNDER AuthProvider (needs the
@@ -114,6 +119,8 @@ export default function RootLayout() {
                 {fontsLoaded && !splashDone && (
                   <AnimatedSplash onComplete={handleSplashComplete} />
                 )}
+                {/* After the splash, so the prompt never hides behind it. */}
+                {fontsLoaded && splashDone && <UpdatePrompt />}
                </DeliveryLocationProvider>
                </ToastProvider>
                </FavoritesProvider>

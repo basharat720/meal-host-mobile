@@ -32,12 +32,15 @@ interface DishCardProps {
   isPopular?: boolean;
   /** Optional message shown when the chef is offline, e.g. "Opens Saturday 09:00". */
   offlineMessage?: string;
+  /** Fixed card width, e.g. in a sideways row. Default: half the screen (grid). */
+  width?: number;
 }
 
 export const DishCard = ({
   id, name: rawName, description, price, image, chefId, chefName: rawChefName,
   isVeg = false, rating, hasVariants = false, preparationTimeMinutes,
   isChefOffline = false, cuisineTypes = [], isPopular = false, offlineMessage,
+  width: fixedWidth,
 }: DishCardProps) => {
   /** Dish titles are chef-typed free text; shown title-cased everywhere. */
   const name = toTitleCase(rawName);
@@ -46,7 +49,7 @@ export const DishCard = ({
   const { showToast } = useToast();
   const { formatPrice } = useI18n();
   const { width } = useWindowDimensions();
-  const cardWidth = (width - spacing.md * 2 - spacing.sm) / 2;
+  const cardWidth = fixedWidth ?? (width - spacing.md * 2 - spacing.sm) / 2;
 
   // Stock tracking is gone: only the chef's schedule blocks ordering now.
   const orderDisabled = isChefOffline;

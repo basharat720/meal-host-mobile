@@ -68,4 +68,10 @@ export const userService = {
       method: "PUT",
       body: JSON.stringify({ fcm_token: token }),
     }),
+
+  /** Stop pushes to this device for this user (called on sign-out). */
+  removeFcmToken: (userId: number, token: string): Promise<void> =>
+    apiRequest<void>(`users/${userId}/fcm-token?token=${encodeURIComponent(token)}`, {
+      method: "DELETE",
+    }),
 };

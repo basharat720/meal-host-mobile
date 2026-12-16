@@ -17,6 +17,12 @@ ask is not wasted.
 Chefs get notified about new orders and customer requests they can bid on;
 customers about order progress and offers on their requests.
 
+Every time the app opens, and when you come back to it, it quietly re-registers
+the phone with FoodPal. A phone that stopped getting notifications (for example
+after FoodPal was told its registration had expired) starts getting them again
+without you doing anything. Signing out unregisters the phone, so it no longer
+gets that account's notifications, including new chat messages.
+
 ## The number on the app icon
 
 The unread count is mirrored onto the app's icon badge, and clears as

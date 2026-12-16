@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
+  Linking,
   Platform,
   Pressable,
   StyleSheet,
@@ -18,6 +19,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useAuth } from "@/contexts/AuthContext";
 import { useOrderChat } from "@/hooks/useOrderChat";
 import type { OrderMessage } from "@/services/chatService";
+import { linkify } from "@/lib/linkify";
 import { colors, radius, spacing, typography } from "@/constants/theme";
 
 const MAX_LENGTH = 1000;
@@ -172,7 +174,20 @@ export default function OrderChatScreen() {
       <View style={[styles.bubbleRow, mine ? styles.bubbleRowMine : styles.bubbleRowTheirs]}>
         <View style={[styles.bubble, mine ? styles.bubbleMine : styles.bubbleTheirs]}>
           <Text selectable style={[styles.bubbleText, mine && styles.bubbleTextMine]}>
-            {item.message.body}
+            {linkify(item.message.body).map((part, i) =>
+              part.type === "link" ? (
+                <Text
+                  key={i}
+                  style={styles.bubbleLink}
+                  onPress={() => Linking.openURL(part.href).catch(() => undefined)}
+                  accessibilityRole="link"
+                >
+                  {part.text}
+                </Text>
+              ) : (
+                part.text
+              ),
+            )}
           </Text>
           <Text style={[styles.bubbleTime, mine && styles.bubbleTimeMine]}>
             {timeLabel(item.message.created_at)}
@@ -396,6 +411,7 @@ const styles = StyleSheet.create({
   },
   bubbleText: { ...typography.base, color: colors.foreground },
   bubbleTextMine: { color: colors.primaryForeground },
+  bubbleLink: { textDecorationLine: "underline" },
   bubbleTime: { ...typography.xs, color: colors.mutedForeground, marginTop: 2 },
   bubbleTimeMine: { color: "rgba(255,255,255,0.7)" },
   seen: { ...typography.xs, color: colors.mutedForeground, textAlign: "right" },

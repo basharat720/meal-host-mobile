@@ -6,6 +6,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { Button } from "@/components/ui/Button";
 import { colors, spacing, radius, typography, shadow } from "@/constants/theme";
 import { toTitleCase } from "@/lib/titleCase";
+import { usePurchaseTracking } from "@/hooks/usePurchaseTracking";
 
 export default function OrderSuccessScreen() {
   const router = useRouter();
@@ -20,6 +21,9 @@ export default function OrderSuccessScreen() {
     .split(",")
     .map((id) => id.trim())
     .filter((id) => id.length > 0);
+
+  // Ad attribution (switched off unless the build enables app analytics).
+  usePurchaseTracking(orderIds.map(Number).filter(Number.isInteger));
   const etaLabel = params.eta?.trim() || null;
   const isDelivery = params.deliveryType === "delivery";
   const chefName = toTitleCase(params.chefName?.trim()) || null;

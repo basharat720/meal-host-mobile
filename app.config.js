@@ -18,6 +18,22 @@ const facebookClientToken = process.env.EXPO_PUBLIC_FACEBOOK_CLIENT_TOKEN;
  * collection stay off, and there is no iOS tracking prompt — iPhone uses
  * Facebook's Limited Login, which needs none.
  */
+/**
+ * App analytics (Firebase Analytics + Meta purchase/install events). Off
+ * unless EXPO_PUBLIC_APP_ANALYTICS=1. Switching it on also needs the
+ * @react-native-firebase/app and /analytics packages installed and
+ * GoogleService-Info.plist (mealhost-dev Firebase project) in the project root.
+ * See feature-docs/20-app-analytics.md.
+ */
+const analyticsOn = process.env.EXPO_PUBLIC_APP_ANALYTICS === "1";
+const analyticsPlugins = analyticsOn
+  ? [
+      "@react-native-firebase/app",
+      // The native Firebase iOS SDK needs static frameworks.
+      ["expo-build-properties", { ios: { useFrameworks: "static" } }],
+    ]
+  : [];
+
 const facebookPlugin =
   facebookAppId && facebookClientToken
     ? [
@@ -29,7 +45,8 @@ const facebookPlugin =
             displayName: "FoodPal",
             scheme: `fb${facebookAppId}`,
             isAutoInitEnabled: false,
-            autoLogAppEventsEnabled: false,
+            // Installs are counted for install ads only when analytics is on.
+            autoLogAppEventsEnabled: analyticsOn,
             advertiserIDCollectionEnabled: false,
           },
         ],
@@ -38,7 +55,11 @@ const facebookPlugin =
 
 module.exports = ({ config }) => ({
   ...config,
-  plugins: [...(config.plugins ?? []), ...facebookPlugin],
+  plugins: [...(config.plugins ?? []), ...facebookPlugin, ...analyticsPlugins],
+  ios: {
+    ...config.ios,
+    ...(analyticsOn ? { googleServicesFile: "./GoogleService-Info.plist" } : {}),
+  },
   android: {
     ...config.android,
     config: {

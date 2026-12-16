@@ -33,6 +33,7 @@ import {
 } from "@/services/types";
 import { useAuth } from "@/contexts/AuthContext";
 import { RequestTrackerStrip } from "@/components/RequestTrackerStrip";
+import { DishSearchRow } from "@/components/DishSearchRow";
 import { chefDisplayName } from "@/lib/chefName";
 import { colors, fonts, radius, requestCtaGradient, spacing, typography, shadow } from "@/constants/theme";
 import { Logo } from "@/components/Logo";
@@ -366,6 +367,12 @@ export default function ChefsScreen() {
 
   const listHeader = (
     <View>
+    {/* While searching, matching dishes from every kitchen come first. */}
+    <DishSearchRow
+      query={debouncedSearch}
+      origin={originLat != null && originLon != null ? { lat: originLat, lon: originLon } : null}
+      radiusKm={locationPref.radiusKm}
+    />
     {/* Bleeds to the screen edges so the cards snap edge to edge; the
         carousel pads its own content. */}
     <View style={styles.bannerRow}>

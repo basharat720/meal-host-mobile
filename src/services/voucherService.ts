@@ -24,6 +24,7 @@ export type VoucherReasonCode =
   | "ALREADY_USED"
   | "NOT_FIRST_ORDER"
   | "WRONG_PLATFORM"
+  | "WRONG_KITCHEN"
   | "REQUEST_ORDER_NOT_ALLOWED"
   | "NO_ELIGIBLE_ITEMS"
   | "MIN_ORDER_NOT_MET";

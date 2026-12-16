@@ -21,6 +21,9 @@ const ANDROID_CHANNEL_ID = "default";
  * How notifications behave while the app is in the FOREGROUND.
  * Must be registered at module load, before any notification can arrive.
  */
+/** AsyncStorage key holding this device's last registered push token. */
+export const PUSH_TOKEN_KEY = "fcm_push_token";
+
 export function configureNotificationHandler(): void {
   Notifications.setNotificationHandler({
     handleNotification: async () => ({

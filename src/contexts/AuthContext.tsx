@@ -3,6 +3,7 @@ import { User as FirebaseUser, onAuthStateChanged, onIdTokenChanged, reload } fr
 import * as SecureStore from "expo-secure-store";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { auth } from "@/integrations/firebase/config";
+import { PUSH_TOKEN_KEY } from "@/lib/pushNotifications";
 import {
   signUpWithEmail,
   signInWithEmail,
@@ -595,6 +596,17 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const handleSignOut = async () => {
     await AsyncStorage.removeItem(SESSION_FLAG_KEY);
+    // Unregister this phone first, while the session can still authenticate,
+    // so a signed-out device stops getting the account's pushes. Best effort.
+    try {
+      const pushToken = await AsyncStorage.getItem(PUSH_TOKEN_KEY);
+      if (pushToken && dbUser?.id != null) {
+        await userService.removeFcmToken(dbUser.id as number, pushToken);
+      }
+    } catch {
+      // Offline or already gone: nothing to undo.
+    }
+    await AsyncStorage.removeItem(PUSH_TOKEN_KEY);
     await firebaseSignOut();
     setUser(null);
     setDbUser(null);

@@ -345,7 +345,7 @@ export default function PostRequestScreen() {
           {/* Description */}
           <Input
             label="Additional details (optional)"
-            placeholder="List your dishes"
+            placeholder="e.g. less spicy, no onions, deliver by 7pm"
             value={description}
             onChangeText={setDescription}
             multiline

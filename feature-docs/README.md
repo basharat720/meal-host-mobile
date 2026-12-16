@@ -45,3 +45,6 @@ between the two.
 | [Delivery Fee in the App](15-delivery-fee-in-the-app.md) | The delivery fee line at checkout, crossed out with "Delivery is free for now" until admins switch charging on |
 | [Vouchers & Offers in the App](16-vouchers-in-the-app.md) | Applying a voucher code or an offer at checkout, the discount line, and the note on chef order cards |
 | [Home Banners in the App](17-home-banners.md) | The swipeable promo banners on the home screen and how tapping one opens Find Chefs with a search filled in |
+| [Update Prompt](18-update-prompt.md) | The "new version available" popup and the "update required" screen, and when the app checks |
+| [Dish Search in the App](19-dish-search.md) | The Dishes row on the home tab search: every kitchen's matching dish with its price, and adding one straight to the cart |
+| [App Analytics (switched off)](20-app-analytics.md) | Firebase Analytics and Meta purchase/install events for ad attribution: what they send, and the steps to switch them on |
