@@ -103,7 +103,8 @@
           "iosUrlScheme": "com.googleusercontent.apps.837237844814-9qab1etbs8jpgu6ip9en3u04q8bsiuhs"
         }
       ],
-      "./plugins/withReleaseSigning"
+      "./plugins/withReleaseSigning",
+      "./plugins/withSceneLifecycle"
     ],
     "experiments": {
       "typedRoutes": true
