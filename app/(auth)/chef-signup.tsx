@@ -15,6 +15,7 @@ import { LocationAutocomplete } from "@/components/ui/LocationAutocomplete";
 import { validatePhoneNumber } from "@/lib/phone";
 import { uploadProfilePicture } from "@/services/imageService";
 import { colors, spacing, typography, fonts, radius } from "@/constants/theme";
+import { useSignupTracking } from "@/hooks/useSignupTracking";
 import { getUserFriendlyError } from "@/lib/errorMessages";
 import { SOCIAL_AUTH_ENABLED } from "@/constants/config";
 import { SocialSignInButtons } from "@/components/auth/SocialSignInButtons";
@@ -48,6 +49,7 @@ export default function ChefSignupScreen() {
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  useSignupTracking("chef", !!(firstName || lastName || email || password || phone));
 
   // The CNIC halves are sent as first_name/last_name; `name` is the joined
   // display name the rest of the app uses.

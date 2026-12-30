@@ -34,6 +34,7 @@ import {
 import { useAuth } from "@/contexts/AuthContext";
 import { RequestTrackerStrip } from "@/components/RequestTrackerStrip";
 import { DishSearchRow } from "@/components/DishSearchRow";
+import { useSearchTracking } from "@/hooks/useSearchTracking";
 import { chefDisplayName } from "@/lib/chefName";
 import { colors, fonts, radius, requestCtaGradient, spacing, typography, shadow } from "@/constants/theme";
 import { Logo } from "@/components/Logo";
@@ -254,6 +255,8 @@ export default function ChefsScreen() {
     if (!locationReady || !prefReady) return;
     runSearch(0, { append: false });
   }, [locationReady, prefReady, runSearch]);
+
+  useSearchTracking("chefs", debouncedSearch, total, isLoading || fetchError);
 
   // Admin-managed promo banners above the list (feature-docs/17-home-banners.md).
   // A failed load just hides the row; it never blocks the chef list.

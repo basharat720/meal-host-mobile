@@ -48,3 +48,4 @@ between the two.
 | [Update Prompt](18-update-prompt.md) | The "new version available" popup and the "update required" screen, and when the app checks |
 | [Dish Search in the App](19-dish-search.md) | The Dishes row on the home tab search: every kitchen's matching dish with its price, and adding one straight to the cart |
 | [App Analytics (switched off)](20-app-analytics.md) | Firebase Analytics and Meta purchase/install events for ad attribution: what they send, and the steps to switch them on |
+| [Product Analytics](21-product-analytics.md) | How the app reports screens, searches, cart and checkout steps to PostHog, what is never sent, and the store privacy answers to update |

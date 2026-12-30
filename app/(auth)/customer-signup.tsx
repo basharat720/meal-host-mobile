@@ -14,6 +14,7 @@ import { PhoneInput } from "@/components/ui/PhoneInput";
 import { LocationAutocomplete } from "@/components/ui/LocationAutocomplete";
 import { validatePhoneNumber } from "@/lib/phone";
 import { colors, spacing, typography, fonts, radius } from "@/constants/theme";
+import { useSignupTracking } from "@/hooks/useSignupTracking";
 import { getUserFriendlyError } from "@/lib/errorMessages";
 import { SOCIAL_AUTH_ENABLED } from "@/constants/config";
 import { SocialSignInButtons } from "@/components/auth/SocialSignInButtons";
@@ -39,6 +40,7 @@ export default function CustomerSignupScreen() {
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  useSignupTracking("customer", !!(name || email || password || phone));
 
   const validate = () => {
     const e: Record<string, string> = {};

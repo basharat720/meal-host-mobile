@@ -23,6 +23,7 @@ import {
 import { useDeliveryLocation } from "@/contexts/DeliveryLocationContext";
 import { LocationPill } from "@/components/location/LocationPill";
 import { Slider } from "@/components/ui/Slider";
+import { useSearchTracking } from "@/hooks/useSearchTracking";
 import { FILTER_ACCENT, FILTER_ACCENT_SUBTLE } from "@/lib/filterStyles";
 import { colors, fonts, radius, requestCtaGradient, spacing, typography } from "@/constants/theme";
 import { Logo } from "@/components/Logo";
@@ -252,6 +253,8 @@ export default function HomeScreen() {
     // relevance (default) — surface the newest dishes first
     return b.createdAt - a.createdAt;
   });
+
+  useSearchTracking("dishes", searchQuery, sortedDishes.length, isLoading || fetchError);
 
   const displayedDishes = sortedDishes.slice(0, displayedCount);
   const hasMore = displayedCount < sortedDishes.length;

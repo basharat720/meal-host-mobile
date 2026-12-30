@@ -26,6 +26,7 @@ import { AnimatedSplash } from "@/components/AnimatedSplash";
 import { FloatingCart } from "@/components/FloatingCart";
 import { usePushNotifications } from "@/hooks/usePushNotifications";
 import { UpdatePrompt } from "@/components/UpdatePrompt";
+import { ScreenTracker } from "@/components/ScreenTracker";
 import { configureNotificationHandler } from "@/lib/pushNotifications";
 import { initAnalytics } from "@/lib/analytics";
 
@@ -95,6 +96,7 @@ export default function RootLayout() {
                   backgroundColor={splashDone ? colors.background : colors.primary}
                 />
                 <PushNotificationsGate />
+                <ScreenTracker />
                 {fontsLoaded && (
                   <Stack screenOptions={{ headerShown: false }}>
                     <Stack.Screen name="(auth)" />

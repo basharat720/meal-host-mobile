@@ -29,6 +29,7 @@ import {
   getListingStartingPrice,
 } from "@/lib/listingVariants";
 import { toTitleCase } from "@/lib/titleCase";
+import { numericId, track } from "@/lib/productAnalytics";
 
 const MAX_ORDER_QUANTITY = 100;
 
@@ -80,6 +81,13 @@ export default function DishDetailScreen() {
     try {
       const data = await dishService.getDish(Number(id));
       setDish(data);
+      if (!silent) {
+        track("dish_viewed", {
+          dish_id: data.id,
+          chef_id: numericId(data.chef_id),
+          price: data.price ?? null,
+        });
+      }
       // Preselect the first variant, and drop a selection the chef has since
       // removed so the Add button can never post a dead variant id.
       const active = getActiveListingVariants(data.variants ?? []);

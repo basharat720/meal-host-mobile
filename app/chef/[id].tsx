@@ -18,6 +18,7 @@ import { FullScreenLoader } from "@/components/ui/LoadingSpinner";
 import { chefService, reviewService, availabilityService } from "@/services/api";
 import { Chef, Review, AvailabilitySlot, ChefAvailabilityStatus } from "@/services/types";
 import { chefDisplayName } from "@/lib/chefName";
+import { track } from "@/lib/productAnalytics";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { colors, radius, shadow, spacing, typography } from "@/constants/theme";
 
@@ -81,6 +82,7 @@ export default function ChefProfileScreen() {
         return;
       }
       setChef(chefRes.value);
+      if (!silent) track("chef_viewed", { chef_id: chefRes.value.id, page: "profile" });
       setReviews(reviewsRes.status === "fulfilled" ? reviewsRes.value : []);
       setStatus(statusRes.status === "fulfilled" ? statusRes.value : null);
       setSlots(slotsRes.status === "fulfilled" ? slotsRes.value : []);

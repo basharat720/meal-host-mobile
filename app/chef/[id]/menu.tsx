@@ -30,6 +30,7 @@ import {
 } from "@/services/types";
 import { useAuth } from "@/contexts/AuthContext";
 import { chefDisplayName } from "@/lib/chefName";
+import { track } from "@/lib/productAnalytics";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { colors, radius, shadow, spacing, typography } from "@/constants/theme";
 import { getListingStartingPrice } from "@/lib/listingVariants";
@@ -168,6 +169,8 @@ export default function ChefMenuScreen() {
       const activeListings = listings.filter((l) => l.status === "ACTIVE");
       setChef(mapChefForDisplay(chefData, activeListings));
       setMenuItems(activeListings);
+      // Not on the silent refresh when the screen is returned to.
+      if (!silent) track("chef_viewed", { chef_id: chefData.id, page: "menu" });
       setStatus(statusData);
       setReviews(reviewsData);
       setSlots(slotsData);

@@ -61,7 +61,7 @@ export default function PrivacyScreen() {
         <View style={styles.hero}>
           <Ionicons name="shield-checkmark-outline" size={48} color={colors.primary} />
           <Text style={styles.pageTitle}>Privacy Policy</Text>
-          <Text style={styles.updated}>Last Updated: July 19, 2026</Text>
+          <Text style={styles.updated}>Last Updated: December 30, 2026</Text>
         </View>
 
         <Paragraph>
@@ -261,6 +261,11 @@ export default function PrivacyScreen() {
         <Bullet>Measure website performance</Bullet>
         <Bullet>Understand how users interact with our Platform</Bullet>
         <Bullet>Improve security</Bullet>
+        <Paragraph>
+          To understand how the Platform is used we work with analytics providers, including
+          PostHog, Google Analytics and Meta. Usage information sent to PostHog is linked to your
+          account number, not to your name, email address, phone number or address.
+        </Paragraph>
         <Paragraph>
           You can control cookie preferences through your browser settings. Some features of the
           Platform may not function properly if cookies are disabled.

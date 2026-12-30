@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useRef, ReactNode } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { toTitleCase } from "@/lib/titleCase";
+import { numericId, track } from "@/lib/productAnalytics";
 
 export interface CartItem {
   /** Composite key: a dish appears once per variant. */
@@ -45,6 +46,15 @@ export const getCartItemId = (foodListingId: string, variantId?: number) =>
 
 const clampQuantity = (quantity: number) =>
   Math.min(MAX_ORDER_QUANTITY, Math.max(1, Math.floor(quantity) || 1));
+
+const trackAdded = (item: CartItemInput, quantity: number) =>
+  track("added_to_cart", {
+    dish_id: Number(item.foodListingId),
+    chef_id: numericId(item.chefId),
+    price: item.price,
+    quantity,
+    has_variant: item.variantId != null,
+  });
 
 /**
  * Rebuild persisted rows on the current shape.
@@ -139,6 +149,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
       return [...prev, { ...newItem, id, quantity: quantityToAdd }];
     });
 
+    trackAdded(newItem, quantityToAdd);
     return { success: true };
   };
 
@@ -150,6 +161,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
         quantity: clampQuantity(quantity),
       },
     ]);
+    trackAdded(newItem, clampQuantity(quantity));
   };
 
   const removeItem = (id: string) => {

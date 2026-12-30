@@ -4,6 +4,7 @@ import * as SecureStore from "expo-secure-store";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { auth } from "@/integrations/firebase/config";
 import { PUSH_TOKEN_KEY } from "@/lib/pushNotifications";
+import { forgetUser, identifyUser } from "@/lib/productAnalytics";
 import {
   signUpWithEmail,
   signInWithEmail,
@@ -193,6 +194,21 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     if (dbUser?.is_customer) roles.push("customer");
     return roles;
   }, [dbUser?.is_chef, dbUser?.is_customer]);
+
+  // Tie product analytics to the account (ID and roles only) while signed in.
+  // Judged signed out by `user`, not `dbUser`: a failed profile fetch leaves
+  // dbUser empty while the session is still alive.
+  const analyticsId = dbUser?.id;
+  const analyticsIsChef = !!dbUser?.is_chef;
+  const analyticsIsCustomer = !!dbUser?.is_customer;
+  const isSignedOut = !loading && !user;
+  useEffect(() => {
+    if (analyticsId != null) {
+      identifyUser({ id: analyticsId, is_chef: analyticsIsChef, is_customer: analyticsIsCustomer });
+    } else if (isSignedOut) {
+      forgetUser();
+    }
+  }, [analyticsId, analyticsIsChef, analyticsIsCustomer, isSignedOut]);
 
   // Restore the last chosen mode so it survives a restart.
   useEffect(() => {

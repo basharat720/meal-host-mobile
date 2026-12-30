@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useMemo } from "react";
+import React, { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import {
   View,
   Text,
@@ -10,7 +10,7 @@ import {
 } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useRouter, useLocalSearchParams, type Href } from "expo-router";
+import { useRouter, useLocalSearchParams, useFocusEffect, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useCart } from "@/contexts/CartContext";
 import { useI18n } from "@/i18n/context";
@@ -41,6 +41,7 @@ import { useCheckoutVoucher } from "@/hooks/useCheckoutVoucher";
 import { publishCheckoutVoucher } from "@/lib/activeCheckoutVoucher";
 import { VOUCHER_NOT_APPLICABLE, isLineCoveredByVoucher } from "@/services/voucherService";
 import { fillTemplate } from "@/lib/template";
+import { numericId, track } from "@/lib/productAnalytics";
 import type { OrderItemCreate } from "@/services/types";
 
 interface OfferCheckout {
@@ -81,6 +82,21 @@ export default function CheckoutScreen() {
       : null;
   const isOfferMode = offerCheckout !== null;
   const checkoutTotal = isOfferMode ? offerCheckout!.price : total;
+
+  // Counted per visit: this is a tab, so the screen stays mounted in between.
+  // An empty cart isn't a checkout.
+  const trackCheckoutStarted = () => {
+    if (!isOfferMode && items.length === 0) return;
+    track("checkout_started", {
+      chef_id: numericId(isOfferMode ? offerCheckout!.chefId : items[0].chefId),
+      value: checkoutTotal,
+      item_count: isOfferMode ? 1 : items.reduce((n, item) => n + item.quantity, 0),
+      order_type: isOfferMode ? "custom" : "menu",
+    });
+  };
+  const trackCheckoutRef = useRef(trackCheckoutStarted);
+  trackCheckoutRef.current = trackCheckoutStarted;
+  useFocusEffect(useCallback(() => trackCheckoutRef.current(), []));
 
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
